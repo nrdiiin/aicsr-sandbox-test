@@ -1,0 +1,22 @@
+name: Security Scan
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run AI Code Security Reviewer
+        uses: nrdiiin/ai-code-security-reviewer-action@main
+        with:
+          path: "."
+          fail-on: "critical"
